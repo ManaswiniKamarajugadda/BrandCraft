@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrandCraft — AI Branding Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-mark">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Brand<em>Craft</em></span>
+      </div>
+      <nav class="nav">
+        <a href="#brand-names" class="nav-link">Names</a>
+        <a href="#brand-kit" class="nav-link">Brand Kit</a>
+        <a href="#content" class="nav-link">Content</a>
+        <a href="#sentiment" class="nav-link">Sentiment</a>
+        <a href="#assistant" class="nav-link">AI Chat</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ───────────────────────────────────────────────────── -->
+  <section id="hero" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge">Powered by LLaMA 3.1 + RoBERTa</div>
+      <h1>Your Brand,<br /><em>Crafted by AI</em></h1>
+      <p>Generate names, strategy, and content for your startup — all in one place.</p>
+      <a href="#idea-form" class="cta-btn">Start Crafting →</a>
+    </div>
+    <div class="hero-orbs">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+  </section>
+
+  <main class="main-content">
+
+    <!-- ── BRAND IDEA FORM ──────────────────────────────────────── -->
+    <section id="idea-form" class="section">
+      <div class="section-label">01 / Start Here</div>
+      <h2 class="section-title">Your Business Idea</h2>
+      <p class="section-sub">Tell us about your brand — the more detail, the better the results.</p>
+
+      <div class="card form-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="businessIdea">Business Idea *</label>
+            <textarea id="businessIdea" rows="3"
+              placeholder="e.g., An eco-friendly sneaker brand that plants a tree for every pair sold..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="industry">Industry *</label>
+            <input type="text" id="industry" placeholder="e.g., Fashion, Tech, Food, Health..." />
+          </div>
+          <div class="form-group">
+            <label for="targetAudience">Target Audience *</label>
+            <input type="text" id="targetAudience" placeholder="e.g., Gen Z, remote workers, parents..." />
+          </div>
+          <div class="form-group">
+            <label for="keywords">Keywords (comma-separated)</label>
+            <input type="text" id="keywords" placeholder="e.g., sustainable, bold, minimal, luxury..." />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="saveBriefBtn" onclick="saveBrief()">
+            <span>Save Brief</span>
+          </button>
+          <button class="btn-secondary" onclick="showPage('brand-names')">
+            Next: Names →
+          </button>
+          <span class="save-status" id="saveStatus"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BRAND NAME GENERATOR ─────────────────────────────────── -->
+    <section id="brand-names" class="section">
+      <div class="section-label">02 / Brand Identity</div>
+      <h2 class="section-title">Brand Name Generator</h2>
+      <p class="section-sub">Generate 10 unique brand names with taglines and a brand description.</p>
+
+      <div class="card">
+        <button class="btn-primary" id="generateNamesBtn" onclick="generateBrandNames()">
+          <span class="btn-icon">✦</span> Generate Brand Names
+        </button>
+
+        <div class="loader" id="namesLoader" style="display:none">
+          <div class="spinner"></div>
+          <span>Crafting brand identities...</span>
+        </div>
+
+        <div id="namesResult" class="result-area" style="display:none">
+          <div class="result-grid" id="namesGrid"></div>
+          <div class="brand-desc-box" id="brandDescBox"></div>
+        </div>
+
+        <div class="step-nav" style="margin-top: 2rem; display: flex; gap: 1rem;">
+          <button class="btn-secondary" onclick="showPage('idea-form')">← Back</button>
+          <button class="btn-secondary" onclick="showPage('brand-kit')">Next: Brand Kit →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BRAND KIT GENERATOR (REPLACEMENT) ───────────────────────── -->
+    <section id="brand-kit" class="section">
+      <div class="section-label">03 / Brand Foundation</div>
+      <h2 class="section-title">Brand Kit & Social Kit</h2>
+      <p class="section-sub">Generate a comprehensive brand strategy and ready-to-use social media posts.</p>
+
+      <div class="card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="kitBrandName">Brand Name *</label>
+            <input type="text" id="kitBrandName" placeholder="e.g., NovaBark" />
+          </div>
+          <div class="form-group">
+            <label for="kitTone">Desired Tone</label>
+            <select id="kitTone">
+              <option value="professional">Professional & Trustworthy</option>
+              <option value="minimalist">Minimalist & Clean</option>
+              <option value="playful">Playful & Friendly</option>
+              <option value="bold">Bold & Disruptive</option>
+              <option value="luxury">Elegant & Luxury</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="generateBrandKit()">
+          <span class="btn-icon">⚡</span> Generate Strategic Identity
+        </button>
+
+        <div class="loader" id="kitLoader" style="display:none">
+          <div class="spinner"></div>
+          <span>Drafting your brand strategy...</span>
+        </div>
+
+        <div id="kitResult" class="result-area" style="display:none">
+          <div class="kit-grid">
+            <div class="kit-card">
+              <h3>Brand Soul</h3>
+              <p id="kitMission" class="kit-mission"></p>
+              <div class="kit-traits" id="kitTraits"></div>
+            </div>
+            <div class="kit-card">
+              <h3>Tone Guidelines</h3>
+              <div class="tone-box">
+                <div class="tone-tag do">DO</div>
+                <p id="kitToneDo"></p>
+              </div>
+              <div class="tone-box">
+                <div class="tone-tag dont">DON'T</div>
+                <p id="kitToneDont"></p>
+              </div>
+            </div>
+            <div class="kit-card">
+              <h3>Core Values</h3>
+              <ul id="kitValues" class="kit-values-list"></ul>
+            </div>
+          </div>
+
+          <h3 class="kit-sub-title">Visual Identity Guide</h3>
+          <div class="kit-visual-grid">
+            <div class="visual-card">
+              <h4>Color Palette</h4>
+              <div class="color-swatches" id="kitColors"></div>
+            </div>
+            <div class="visual-card">
+              <h4>Typography Pairing</h4>
+              <div class="typo-preview">
+                <div class="typo-item">
+                  <span class="typo-label">Header</span>
+                  <div id="kitTypoHeader" class="typo-font-name"></div>
+                </div>
+                <div class="typo-item">
+                  <span class="typo-label">Body</span>
+                  <div id="kitTypoBody" class="typo-font-name"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav" style="margin-top: 2rem; display: flex; gap: 1rem;">
+          <button class="btn-secondary" onclick="showPage('brand-names')">← Back</button>
+          <button class="btn-secondary" onclick="showPage('content')">Next: Content →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTENT GENERATOR ────────────────────────────────────── -->
+    <section id="content" class="section">
+      <div class="section-label">04 / Marketing Copy</div>
+      <h2 class="section-title">Content Automation</h2>
+      <p class="section-sub">Generate a full marketing content suite in seconds.</p>
+
+      <div class="card">
+        <div class="form-grid form-grid-3">
+          <div class="form-group">
+            <label for="contentBrandName">Brand Name *</label>
+            <input type="text" id="contentBrandName" placeholder="e.g., NovaBark" />
+          </div>
+          <div class="form-group">
+            <label for="productService">Product / Service *</label>
+            <input type="text" id="productService" placeholder="e.g., Eco-friendly dog accessories" />
+          </div>
+          <div class="form-group">
+            <label for="contentAudience">Target Audience *</label>
+            <input type="text" id="contentAudience" placeholder="e.g., Dog owners aged 25-40" />
+          </div>
+          <div class="form-group">
+            <label for="contentTone">Brand Tone</label>
+            <select id="contentTone">
+              <option value="professional">Professional</option>
+              <option value="playful">Playful</option>
+              <option value="luxury">Luxury</option>
+              <option value="bold">Bold & Disruptive</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contentTagline">Tagline (optional)</label>
+            <input type="text" id="contentTagline" placeholder="e.g., Good for dogs, great for earth" />
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="generateContent()">
+          <span class="btn-icon">✍</span> Generate Content
+        </button>
+
+        <div class="loader" id="contentLoader" style="display:none">
+          <div class="spinner"></div>
+          <span>Writing your brand story...</span>
+        </div>
+
+        <div id="contentResult" class="result-area" style="display:none">
+          <div class="content-tabs">
+            <button class="tab-btn active" onclick="showTab('storyTab', this)">Brand Story</button>
+            <button class="tab-btn" onclick="showTab('sloganTab', this)">Slogan</button>
+            <button class="tab-btn" onclick="showTab('instaTab', this)">Instagram</button>
+            <button class="tab-btn" onclick="showTab('productTab', this)">Product Desc</button>
+            <button class="tab-btn" onclick="showTab('adTab', this)">Ad Copy</button>
+          </div>
+          <div class="tab-content" id="storyTab">
+            <div class="content-block" id="brandStoryText"></div>
+          </div>
+          <div class="tab-content hidden" id="sloganTab">
+            <div class="content-block slogan-display" id="sloganText"></div>
+          </div>
+          <div class="tab-content hidden" id="instaTab">
+            <div class="content-block" id="instaText"></div>
+          </div>
+          <div class="tab-content hidden" id="productTab">
+            <div class="content-block" id="productText"></div>
+          </div>
+          <div class="tab-content hidden" id="adTab">
+            <div class="content-block" id="adText"></div>
+          </div>
+        </div>
+
+        <div class="step-nav" style="margin-top: 2rem; display: flex; gap: 1rem;">
+          <button class="btn-secondary" onclick="showPage('brand-kit')">← Back</button>
+          <button class="btn-secondary" onclick="showPage('sentiment')">Next: Sentiment →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SENTIMENT ANALYSIS ───────────────────────────────────── -->
+    <section id="sentiment" class="section">
+      <div class="section-label">05 / Brand Intelligence</div>
+      <h2 class="section-title">Sentiment Analysis</h2>
+      <p class="section-sub">Analyze customer reviews to understand public perception.</p>
+
+      <div class="card">
+        <div class="form-group">
+          <label for="reviewText">Customer Review / Feedback *</label>
+          <textarea id="reviewText" rows="4"
+            placeholder="Paste a customer review here...&#10;&#10;e.g., 'The product quality is amazing! Fast shipping and great packaging. Will definitely buy again!'"></textarea>
+        </div>
+
+        <button class="btn-primary" onclick="analyzeSentiment()">
+          <span class="btn-icon">🔍</span> Analyze Sentiment
+        </button>
+
+        <div class="loader" id="sentimentLoader" style="display:none">
+          <div class="spinner"></div>
+          <span>Analyzing sentiment...</span>
+        </div>
+
+        <div id="sentimentResult" class="result-area" style="display:none">
+          <div class="sentiment-card">
+            <div class="sentiment-emoji" id="sentimentEmoji"></div>
+            <div class="sentiment-label" id="sentimentLabel"></div>
+            <div class="confidence-bar-wrap">
+              <div class="confidence-bar">
+                <div class="confidence-fill" id="confidenceFill"></div>
+              </div>
+              <span class="confidence-pct" id="confidencePct"></span>
+            </div>
+            <p class="sentiment-summary" id="sentimentSummary"></p>
+          </div>
+        </div>
+
+        <div class="step-nav" style="margin-top: 2rem; display: flex; gap: 1rem;">
+          <button class="btn-secondary" onclick="showPage('content')">← Back</button>
+          <button class="btn-secondary" onclick="showPage('assistant')">Next: AI Chat →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BRANDING ASSISTANT ────────────────────────────────────── -->
+    <section id="assistant" class="section">
+      <div class="section-label">06 / AI Consultant</div>
+      <h2 class="section-title">Branding Assistant</h2>
+      <p class="section-sub">Chat with Alex, your AI branding consultant — expert in brand identity, color palettes,
+        marketing strategy, and more.</p>
+
+      <div class="card chat-card">
+        <div class="chat-header">
+          <div class="agent-avatar">A</div>
+          <div class="agent-info">
+            <strong>Alex</strong>
+            <span>Senior Branding Consultant · BrandCraft AI</span>
+          </div>
+          <div class="agent-status">
+            <span class="status-dot"></span> Online
+          </div>
+        </div>
+
+        <div class="chat-window" id="chatWindow">
+          <div class="chat-message assistant-msg">
+            <div class="msg-avatar">A</div>
+            <div class="msg-bubble">
+              <p>Hello! I'm Alex, your AI Branding Consultant. I can help with brand identity, color palettes,
+                typography, marketing strategy, audience targeting, and much more.</p>
+              <p>What branding challenge can I help you solve today? 🚀</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-suggestions" id="chatSuggestions">
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">What colors suit a wellness brand?</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">Recommend fonts for a tech startup</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">How do I define my brand voice?</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">Marketing strategy for Gen Z</button>
+        </div>
+
+        <div class="chat-input-row">
+          <textarea id="chatInput" rows="1" placeholder="Ask about brand identity, colors, strategy..."
+            onkeydown="handleChatKey(event)"></textarea>
+          <button class="chat-send-btn" onclick="sendChatMessage()" id="chatSendBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="step-nav" style="margin-top: 2rem; padding-bottom: 2rem;">
+        <button class="btn-secondary" onclick="showPage('sentiment')">← Back to Sentiment</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <p>BrandCraft AI · Built with FastAPI + LLaMA 3.1</p>
+    <p class="footer-sub">For educational & demo purposes</p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
